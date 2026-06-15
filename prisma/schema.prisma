@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  stage        String?
+  applyUrl     String
+  status       String   @default("to_apply")
+  matchScore   Int?
+  jd           String?
+  companyBlurb String?
+  generatedKit Json?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ResumeProfile {
+  id      String @id @default(cuid())
+  content Json
+}
+
+model AppSettings {
+  id         String @id @default("default")
+  aiProvider String @default("openai")
+  openaiKey  String?
+  anthropicKey String?
+}
